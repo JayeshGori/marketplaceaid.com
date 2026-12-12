@@ -57,9 +57,10 @@ const milestones = [
 const team = [
   {
     role: "Founder & CEO",
-    name: "The Visionary",
-    bio: "Leading strategy and ensuring every client engagement delivers measurable impact.",
+    name: "Jayesh Gori",
+    bio: "10+ years in digital. Leads strategy and stays personally involved in every client engagement.",
     color: "from-orange-500 to-amber-500",
+    href: "/founder",
   },
   {
     role: "Head of Design",
@@ -253,6 +254,15 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-lg font-bold text-white mb-3">{member.name}</h3>
                 <p className="text-sm text-gray-400 leading-relaxed">{member.bio}</p>
+                {"href" in member && member.href && (
+                  <Link
+                    href={member.href}
+                    className="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-accent-400 hover:text-accent-300 transition-colors"
+                  >
+                    Read founder&apos;s message
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
             ))}
           </div>
